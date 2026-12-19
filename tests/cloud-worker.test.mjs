@@ -42,6 +42,11 @@ test('cloud worker embeds and serves the PWA shell from the same origin', async 
   const head = await dispatch(new Request('https://example.workers.dev/', { method: 'HEAD' }))
   assert.equal(head.status, 200)
   assert.equal(head.body, null)
+
+  const player = await dispatch(new Request('https://example.workers.dev/js/player.js'))
+  assert.equal(player.status, 200)
+  assert.match(player.headers.get('content-type'), /javascript/)
+  assert.match(await player.text(), /parseLrc/)
 })
 
 test('cloud worker handles the same-origin API without external configuration', async () => {
@@ -55,4 +60,14 @@ test('cloud worker handles the same-origin API without external configuration', 
   const apiUnknown = await dispatch(new Request('https://example.workers.dev/api/nope'))
   assert.equal(apiUnknown.status, 404)
   assert.equal((await apiUnknown.json()).code, 404)
+
+  const comment = await dispatch(
+    new Request('https://example.workers.dev/api/comment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ t: 1, type: 0, id: '186016', content: '测试' }),
+    }),
+  )
+  assert.equal(comment.status, 401)
+  assert.match((await comment.json()).msg, /登录/)
 })

@@ -31,3 +31,20 @@ test('API-only worker has no embedded PWA shell', async () => {
   assert.equal(rootResponse.status, 404)
   assert.equal((await rootResponse.json()).code, 404)
 })
+
+test('comment routes are exposed and posting without login is rejected locally', async () => {
+  const preflight = await worker.fetch(new Request('https://api.example.workers.dev/comment/music', { method: 'OPTIONS' }))
+  assert.equal(preflight.status, 204)
+  assert.equal(preflight.headers.get('access-control-allow-origin'), '*')
+
+  const response = await worker.fetch(
+    new Request('https://api.example.workers.dev/comment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ t: 1, type: 0, id: '186016', content: '测试评论' }),
+    }),
+  )
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.get('access-control-allow-origin'), '*')
+  assert.match((await response.json()).msg, /登录/)
+})

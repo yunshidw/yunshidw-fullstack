@@ -15,7 +15,7 @@ const EAPI_UPSTREAM = 'https://interface.music.163.com'
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36 Chrome/91.0.4472.164 NeteaseMusicDesktop/3.1.29.205117'
 const EAPI_UA = 'NeteaseMusic 9.0.90/5038 (iPhone; iOS 16.2; zh_CN)'
-const VERSION = '1.0.4'
+const VERSION = '1.1.0'
 const LOSSLESS_LEVELS = new Set(['lossless', 'hires', 'jyeffect', 'sky', 'jymaster'])
 const AUDIO_HOST_PATTERNS = [
   /(^|\.)music\.126\.net$/i,
@@ -483,6 +483,68 @@ async function handleLyric(params, cookie) {
   return json(body)
 }
 
+async function handleCommentMusic(params, cookie) {
+  const id = requireId(params.id)
+  const { body } = await upstream(
+    `/api/v1/resource/comments/R_SO_4_${id}`,
+    {
+      rid: id,
+      limit: numeric(params.limit, 20, 1, 100),
+      offset: numeric(params.offset, 0, 0, 1000000),
+      beforeTime: numeric(params.before, 0, 0, Number.MAX_SAFE_INTEGER),
+    },
+    cookie,
+  )
+  return json(body)
+}
+
+async function handleCommentHot(params, cookie) {
+  const id = requireId(params.id)
+  const { body } = await upstream(
+    `/api/v1/resource/hotcomments/R_SO_4_${id}`,
+    {
+      rid: id,
+      limit: numeric(params.limit, 20, 1, 100),
+      offset: numeric(params.offset, 0, 0, 1000000),
+      beforeTime: numeric(params.before, 0, 0, Number.MAX_SAFE_INTEGER),
+    },
+    cookie,
+  )
+  return json(body)
+}
+
+/**
+ * Post a song comment. This mirrors the legacy NCMAPI `/comment` route
+ * (`t=1&type=0&id=...&content=...`). It requires a logged-in cookie. NetEase
+ * may additionally apply risk-control checks to a particular account; any
+ * upstream rejection is passed back to the client unchanged.
+ */
+async function handleCommentAdd(params, cookie) {
+  if (!cookie) throw new HttpError(401, '发布评论需要先登录网易云账号')
+  const content = String(params.content || '').trim()
+  if (!content) throw new HttpError(400, '评论内容不能为空')
+  if (content.length > 2000) throw new HttpError(400, '评论内容过长')
+  let threadId = params.threadId ? String(params.threadId) : ''
+  if (!threadId) {
+    const id = requireId(params.id)
+    const type = String(params.type ?? '0')
+    if (type !== '0' && type !== 'song') throw new HttpError(400, '目前仅支持给歌曲发布评论')
+    threadId = `R_SO_4_${id}`
+  }
+  const { body } = await upstream(
+    '/api/resource/comments/add',
+    {
+      threadId,
+      content,
+      resourceType: '0',
+      expressionPicId: '-1',
+      bubbleId: '-1',
+    },
+    cookie,
+  )
+  return json(body)
+}
+
 async function handleQrKey(params, cookie) {
   const { body } = await upstream('/api/login/qrcode/unikey', { type: 3 }, cookie)
   if (Number(body.code) !== 200) return json(body)
@@ -618,6 +680,13 @@ async function route(pathname, params, cookie) {
     case '/lyric':
     case '/lyric/new':
       return handleLyric(params, cookie)
+    case '/comment/music':
+      return handleCommentMusic(params, cookie)
+    case '/comment/hot':
+      return handleCommentHot(params, cookie)
+    case '/comment':
+      if (String(params.t ?? '1') === '0') throw new HttpError(400, '暂不支持删除评论')
+      return handleCommentAdd(params, cookie)
     case '/login/qr/key':
       return handleQrKey(params, cookie)
     case '/login/qr/create':

@@ -43,7 +43,7 @@ def main():
     full_zip = DIST / f"yunshi-fullstack-{VERSION}.zip"
     with zipfile.ZipFile(full_zip, "w", zipfile.ZIP_DEFLATED) as archive:
         prefix = "yunshi-netease-pwa"
-        for name in ("README.md", "package.json", "server.mjs", "start.bat", "start-mobile.bat", "allow-firewall.bat", "wrangler.toml", "wrangler.api.toml", ".gitignore"):
+        for name in ("README.md", "CHANGELOG.md", "package.json", "server.mjs", "start.bat", "start-mobile.bat", "allow-firewall.bat", "wrangler.toml", "wrangler.api.toml", ".gitignore"):
             path = ROOT / name
             if path.exists():
                 archive.write(path, f"{prefix}/{name}", compress_type=zipfile.ZIP_DEFLATED)

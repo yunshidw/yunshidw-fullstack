@@ -55,4 +55,11 @@ const output = `${banner}${combined}\n\nexport default {\n  async fetch(request)
 mkdirSync(DIST, { recursive: true })
 const outFile = path.join(DIST, `yunshi-api-worker-${version}.js`)
 writeFileSync(outFile, output)
+// Cloudflare's dashboard editor expects the entry file to be named worker.js.
+// Ship an identical copy that can be uploaded/replaced directly.
+const uploadDir = path.join(DIST, 'api-worker')
+mkdirSync(uploadDir, { recursive: true })
+const uploadFile = path.join(uploadDir, 'worker.js')
+writeFileSync(uploadFile, output)
 console.log(`built ${outFile} (${(output.length / 1024).toFixed(1)} KB)`)
+console.log(`built ${uploadFile} (same content, ready to upload as the Worker entry file)`)
