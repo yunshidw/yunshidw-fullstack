@@ -8,7 +8,7 @@
 - **无损校验**：请求无损及以上音质时，接口若只返回 MP3 或试听片段，任务直接失败，不会生成假无损文件。
 - **多端部署**：本地 Node、Cloudflare Worker 全栈/仅 API、单文件云端 Worker、Render 均可。
 
-> 当前版本：**v1.1.0**。完整改动见 [CHANGELOG.md](CHANGELOG.md)。
+> 当前版本：**v1.2.0**。完整改动见 [CHANGELOG.md](CHANGELOG.md)。
 
 > 请仅下载你有权保存的音乐。本项目与网易云音乐官方无关，不提供绕过版权保护的功能。
 
@@ -89,11 +89,11 @@ window.YUNSHI_CONFIG = {
 
 ### 单文件云端 Worker（无需电脑）
 
-用手机或任意电脑打开 Cloudflare 控制台创建 Worker，上传并 Deploy [dist/cloud-worker/worker.js](dist/cloud-worker/worker.js)（与 `dist/yunshi-cloud-worker-1.1.0.js` 内容相同），然后访问 Worker 的 HTTPS 地址即可安装为 PWA。
+用手机或任意电脑打开 Cloudflare 控制台创建 Worker，上传并 Deploy [dist/cloud-worker/worker.js](dist/cloud-worker/worker.js)（与 `dist/yunshi-cloud-worker-1.2.0.js` 内容相同），然后访问 Worker 的 HTTPS 地址即可安装为 PWA。
 
 ### 已用 GitHub Pages 托管 PWA
 
-只需再部署一个 API-only Worker：上传并 Deploy [dist/api-worker/worker.js](dist/api-worker/worker.js)（与 `dist/yunshi-api-worker-1.1.0.js` 内容相同），然后把 Worker 地址填入应用「设置 → API 网关」。由于部分网络无法访问 `*.workers.dev`，也可以改用下面的 Render 备用方案，或给 Worker 绑定自定义域名。
+只需再部署一个 API-only Worker：上传并 Deploy [dist/api-worker/worker.js](dist/api-worker/worker.js)（与 `dist/yunshi-api-worker-1.2.0.js` 内容相同），然后把 Worker 地址填入应用「设置 → API 网关」。由于部分网络无法访问 `*.workers.dev`，也可以改用下面的 Render 备用方案，或给 Worker 绑定自定义域名。
 
 ### Render 免费 API（备用）
 
@@ -156,6 +156,7 @@ python tools/build_release.py  # 生成 pwa/fullstack/render 发布 zip
 - 发布评论需要登录，且可能被网易云风控或验证码拦截；网关不包含绕过风控的能力。
 - 浏览器可能限制连续下载，可允许站点「下载多个文件」或使用 Chromium 的文件夹保存；文件夹句柄不会跨刷新保留。
 - 在线播放不缓存音频，离线只能打开应用外壳。
+- 蓝牙耳机与系统媒体键通过 Media Session 控制播放：需先在页面内点击播放过一次，且受浏览器与系统支持情况影响；锁屏后若浏览器音频被系统回收，按键可能失效。
 
 ## 第三方与声明
 

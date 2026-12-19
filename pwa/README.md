@@ -4,7 +4,7 @@
 
 - 纯静态：只有 HTML、CSS、JavaScript、图标与 manifest，无构建步骤、无依赖。
 - 可安装：带 manifest、Service Worker 与图标，可安装到桌面/手机并离线打开应用外壳。
-- 当前版本：**v1.1.0**
+- 当前版本：**v1.2.0**
 
 功能与部署的完整说明见仓库根目录 [README.md](../README.md)。
 
@@ -23,7 +23,7 @@ window.YUNSHI_CONFIG = {
 
 - `apiBase`：网关根地址，也可在应用「设置 → API 网关」中填写（设置优先）。
 - `defaultQuality`：`standard`、`higher`、`exhigh`、`lossless`、`hires`、`jymaster`。
-- 在线播放、歌词与评论需要 API 网关 **v1.1.0 或更高版本**。
+- 在线播放、歌词与评论需要 API 网关 **v1.2.0 或更高版本**。
 - 不要把登录 Cookie 发送给不可信的公共网关。
 
 ## 部署
