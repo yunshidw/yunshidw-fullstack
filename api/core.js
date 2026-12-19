@@ -15,7 +15,7 @@ const EAPI_UPSTREAM = 'https://interface.music.163.com'
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36 Chrome/91.0.4472.164 NeteaseMusicDesktop/3.1.29.205117'
 const EAPI_UA = 'NeteaseMusic 9.0.90/5038 (iPhone; iOS 16.2; zh_CN)'
-const VERSION = '1.1.0'
+const VERSION = '1.2.0'
 const LOSSLESS_LEVELS = new Set(['lossless', 'hires', 'jyeffect', 'sky', 'jymaster'])
 const AUDIO_HOST_PATTERNS = [
   /(^|\.)music\.126\.net$/i,

@@ -1,5 +1,5 @@
 /**
- * 云拾 · 网易云音乐 API 网关（单文件 Cloudflare Worker 版）v1.1.0
+ * 云拾 · 网易云音乐 API 网关（单文件 Cloudflare Worker 版）v1.2.0
  *
  * 适用于 PWA 部署在 GitHub Pages / 其他静态托管、需要单独补一个 API 的场景。
  * 这个文件不包含前端页面，只提供 /health、/cloudsearch、/song/*、/lyric/new、
@@ -170,7 +170,7 @@ const EAPI_UPSTREAM = 'https://interface.music.163.com'
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36 Chrome/91.0.4472.164 NeteaseMusicDesktop/3.1.29.205117'
 const EAPI_UA = 'NeteaseMusic 9.0.90/5038 (iPhone; iOS 16.2; zh_CN)'
-const VERSION = '1.1.0'
+const VERSION = '1.2.0'
 const LOSSLESS_LEVELS = new Set(['lossless', 'hires', 'jyeffect', 'sky', 'jymaster'])
 const AUDIO_HOST_PATTERNS = [
   /(^|\.)music\.126\.net$/i,

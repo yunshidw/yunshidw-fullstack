@@ -1,6 +1,6 @@
 {
   "name": "yunshi-netease-pwa",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "云拾 · 可安装的网易云音乐搜索与下载 PWA",

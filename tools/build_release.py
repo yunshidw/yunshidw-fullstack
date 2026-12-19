@@ -39,11 +39,14 @@ def main():
     pwa_zip = DIST / f"yunshi-pwa-{VERSION}.zip"
     with zipfile.ZipFile(pwa_zip, "w", zipfile.ZIP_DEFLATED) as archive:
         add_tree(archive, ROOT / "pwa")
+        license_path = ROOT / "LICENSE"
+        if license_path.exists():
+            archive.write(license_path, "LICENSE", compress_type=zipfile.ZIP_DEFLATED)
 
     full_zip = DIST / f"yunshi-fullstack-{VERSION}.zip"
     with zipfile.ZipFile(full_zip, "w", zipfile.ZIP_DEFLATED) as archive:
         prefix = "yunshi-netease-pwa"
-        for name in ("README.md", "CHANGELOG.md", "package.json", "server.mjs", "start.bat", "start-mobile.bat", "allow-firewall.bat", "wrangler.toml", "wrangler.api.toml", ".gitignore"):
+        for name in ("README.md", "CHANGELOG.md", "LICENSE", "package.json", "server.mjs", "start.bat", "start-mobile.bat", "allow-firewall.bat", "wrangler.toml", "wrangler.api.toml", ".gitignore"):
             path = ROOT / name
             if path.exists():
                 archive.write(path, f"{prefix}/{name}", compress_type=zipfile.ZIP_DEFLATED)
