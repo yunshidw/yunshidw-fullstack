@@ -1,0 +1,6 @@
+# 云拾 · 仅 API 网关
+# 使用：wrangler deploy -c wrangler.api.toml
+# 部署后把 Worker 的 HTTPS 地址填入应用「设置 → API 网关」。
+name = "yunshi-api"
+main = "api/worker.js"
+compatibility_date = "2026-01-01"

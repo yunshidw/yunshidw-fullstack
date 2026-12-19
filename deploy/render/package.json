@@ -1,0 +1,13 @@
+{
+  "name": "yunshi-render-api",
+  "version": "1.0.4",
+  "private": true,
+  "type": "module",
+  "description": "云拾 · 网易云音乐 API 网关（Render 单文件 Node 部署包）",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
